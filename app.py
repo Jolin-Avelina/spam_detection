@@ -27,19 +27,33 @@ import time
 
 # '...and now we\'re done!'
 # #title
+st.title("Detektor Spam Email")
 
 def extract(sampletext):
     loaded_bundle = joblib.load("train_test_output/best_spam_svm_bundle.pkl")
     vec = loaded_bundle["vectorizer"]
     clf = loaded_bundle["model"]
+    stats=loaded_bundle["test_metrics"]
+    
     X_sample = vec.transform(sampletext)
     preds = clf.predict(X_sample)
     scores = clf.decision_function(X_sample)
 
     
     for text, pred, score in zip(sampletext, preds, scores):
-        st.write(f"[{pred.upper()} | skor={score:+.3f}] {text}\n")
-        st.write(f"Prediksi kita email ini paling {pred}. ")
+        # st.write(f"[{pred.upper()} | Nilai={score:+.3f}] {text}\n")
+        st.write(f"Prediksi kita email ini paling {pred}.\n")
+        grid = st.grid(2)
+        grid.metric("Verdict",f"{pred.capitalize()}",border=True,delta_description=f"Prediksi kita email ini paling {pred}.")
+        grid.metric("Nilai",f"{score:+.3f}",border=True,delta_description="Penilaian algoritme.")
+        
+    grid = st.grid(4)
+    statTitles=["Accuracy","Precision","Recall","F1","ROC_AUC"]
+    statStats = [v for k, v in stats.items()]
+
+    for titles, stat in zip(statTitles,statStats):
+        grid.metric(titles,f"{100*stat:.2f}%",border=True)
+        # st.write(f'Test metrics: {x} {stat}\n')
 
 
 #form
@@ -50,11 +64,6 @@ with st.form('email',clear_on_submit=False):
     # Every form must have a submit button.
     submitted = st.form_submit_button("Submit")
     if submitted:
-        # prg = st.progress(0)
-
-        # for i in range(100):
-        #     time.sleep(0.01)
-        #     prg.progress(i+1)
         extract([emailUser])
 
 
