@@ -36,14 +36,16 @@ def extract(sampletext):
     preds = clf.predict(X_sample)
     scores = clf.decision_function(X_sample)
 
+    
     for text, pred, score in zip(sampletext, preds, scores):
-        st.write(f"[{pred.upper()} | score={score:+.3f}] {text}")
+        st.write(f"[{pred.upper()} | skor={score:+.3f}] {text}\n")
+        st.write(f"Prediksi kita email ini paling {pred}. ")
 
 
 #form
 with st.form('email',clear_on_submit=False):
-    st.write("Please input email here")
-    emailUser=st.text_area('email input')
+    st.write("Mohon ketik email Anda di textbox di bawah!")
+    emailUser=st.text_area('Input email di sini!')
 
     # Every form must have a submit button.
     submitted = st.form_submit_button("Submit")
