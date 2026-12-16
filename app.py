@@ -27,7 +27,7 @@ import time
 
 # '...and now we\'re done!'
 # #title
-st.title("Detektor Spam Email")
+st.title("Detektor Spam Email TF-IDF Support Vector Machines")
 
 def extract(sampletext):
     loaded_bundle = joblib.load("train_test_output/best_spam_svm_bundle.pkl")
