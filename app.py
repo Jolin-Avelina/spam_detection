@@ -46,11 +46,12 @@ def extract(sampletext):
         grid = st.grid(2)
         grid.metric("Verdict",f"{pred.capitalize()}",border=True,delta_description=f"Prediksi kita email ini paling {pred}.")
         grid.metric("Nilai",f"{score:+.3f}",border=True,delta_description="Penilaian algoritme.")
-        
+    
+    st.subheader('Model Metrics')
+
     grid = st.grid(4)
     statTitles=["Accuracy","Precision","Recall","F1","ROC_AUC"]
     statStats = [v for k, v in stats.items()]
-    grid.subheader('Model Metrics')
 
     for titles, stat in zip(statTitles,statStats):
         grid.metric(titles,f"{100*stat:.2f}%",border=True)
