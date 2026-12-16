@@ -56,7 +56,7 @@ def extract(sampletext):
     for titles, stat in zip(statTitles,statStats):
         grid.metric(titles,f"{100*stat:.2f}%",border=True)
         # st.write(f'Test metrics: {x} {stat}\n')
-
+    st.image('train_test_output/svm_linear_unigram_eval.png')
 
 #form
 with st.form('email',clear_on_submit=False):
