@@ -50,7 +50,8 @@ def extract(sampletext):
     grid = st.grid(4)
     statTitles=["Accuracy","Precision","Recall","F1","ROC_AUC"]
     statStats = [v for k, v in stats.items()]
-    st.subheader('Model Metrics')
+    grid.subheader('Model Metrics')
+
     for titles, stat in zip(statTitles,statStats):
         grid.metric(titles,f"{100*stat:.2f}%",border=True)
         # st.write(f'Test metrics: {x} {stat}\n')
