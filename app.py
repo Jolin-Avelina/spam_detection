@@ -50,7 +50,7 @@ def extract(sampletext):
     grid = st.grid(4)
     statTitles=["Accuracy","Precision","Recall","F1","ROC_AUC"]
     statStats = [v for k, v in stats.items()]
-
+    st.subheader('Model Metrics')
     for titles, stat in zip(statTitles,statStats):
         grid.metric(titles,f"{100*stat:.2f}%",border=True)
         # st.write(f'Test metrics: {x} {stat}\n')
@@ -64,7 +64,10 @@ with st.form('email',clear_on_submit=False):
     # Every form must have a submit button.
     submitted = st.form_submit_button("Submit")
     if submitted:
-        extract([emailUser])
+        if(emailUser==""):
+            st.write("Mohon mengisikan textbox sebelum submit!")
+        else:
+            extract([emailUser])
 
 
 #textbox
