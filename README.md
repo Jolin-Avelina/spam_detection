@@ -1,5 +1,5 @@
 # NLP-Based Spam Emails Detection System
-An Indonesian email spam detection to detect if the email is a spam or a ham
+An Indonesian email spam detection using SVM model to predict whether the email is a spam or a ham
 
 ## Published Website
 We used Streamlit as our free web host, below is the link to our website:
